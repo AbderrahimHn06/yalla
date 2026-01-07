@@ -2,17 +2,17 @@ import { createContext, ReactNode, useMemo, useState } from "react";
 
 // Type for colors
 type ThemeColors = {
-  primary: string;
-  secondary: string;
-  success: string;
-  gray50: string;
-  gray100: string;
-  gray200: string;
-  gray800: string;
-  gray900: string;
-  yallaCyan: string;
-  yallaMagenta: string;
-  yallaYellow: string;
+  primary?: string;
+  secondary?: string;
+  success?: string;
+  gray50?: string;
+  gray100?: string;
+  gray200?: string;
+  gray800?: string;
+  gray900?: string;
+  yallaCyan?: string;
+  yallaMagenta?: string;
+  yallaYellow?: string;
 };
 
 // Context type
@@ -26,7 +26,7 @@ type ThemeContextType = {
 export const ThemeContext = createContext<ThemeContextType | null>(null);
 
 const lightColors: ThemeColors = {
-  primary: "#0047AB",
+  primary: "#001CE1",
   secondary: "#FF6D00",
   success: "#00C853",
   gray50: "#F9FAFB",
@@ -40,7 +40,7 @@ const lightColors: ThemeColors = {
 };
 
 const darkColors: ThemeColors = {
-  primary: "#4d82cb",
+  primary: "#001CE1",
   secondary: "#ff9e40",
   success: "#00C853",
   gray50: "#111827",
