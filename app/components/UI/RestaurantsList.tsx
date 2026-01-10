@@ -1,4 +1,5 @@
 import { ThemeContext } from "@/app/lib/providers/ThemeProvider";
+import { useRouter } from "expo-router";
 import React, { useContext } from "react";
 import {
   Dimensions,
@@ -36,6 +37,7 @@ type Props = {
 ------------------------ */
 const RestaurantList: React.FC<Props> = ({ restaurants }) => {
   const theme = useContext(ThemeContext);
+  const router = useRouter();
 
   const colors = theme?.colors ?? {
     primary: "#001CE1",
@@ -44,6 +46,7 @@ const RestaurantList: React.FC<Props> = ({ restaurants }) => {
     gray800: "#1F2937",
     gray900: "#111827",
   };
+  console.log(colors);
 
   //   const isLight = theme?.theme === "light";
 
@@ -76,9 +79,12 @@ const RestaurantList: React.FC<Props> = ({ restaurants }) => {
             deliveryPrice={item.deliveryPrice}
             eta={item.eta}
             tags={item.tags}
-            onPress={() => {
-              // Here Open Restaurant Logic
-            }}
+            onPress={() =>
+              router.push({
+                pathname: "/restaurants/[id]",
+                params: { id: item.id },
+              })
+            }
           />
         )}
       />
@@ -95,6 +101,7 @@ const styles = StyleSheet.create({
   container: {
     flex: 1,
     paddingHorizontal: scale(18),
+    paddingBottom: 24,
   },
   header: {
     flexDirection: "row",

@@ -5,7 +5,6 @@ import React, { useContext } from "react";
 import {
   Dimensions,
   PixelRatio,
-  SafeAreaView,
   StyleSheet,
   Text,
   TouchableOpacity,
@@ -31,7 +30,7 @@ const HomeHeading: React.FC = () => {
   };
 
   return (
-    <SafeAreaView>
+    <View>
       <View style={[styles.container]}>
         {/* Left: location */}
         <TouchableOpacity
@@ -85,7 +84,7 @@ const HomeHeading: React.FC = () => {
           </View>
         </TouchableOpacity>
       </View>
-    </SafeAreaView>
+    </View>
   );
 };
 
@@ -94,7 +93,7 @@ export default HomeHeading;
 const styles = StyleSheet.create({
   container: {
     width: "100%",
-    height: scale(80),
+    height: scale(72),
     paddingHorizontal: scale(16),
     flexDirection: "row",
     alignItems: "center",

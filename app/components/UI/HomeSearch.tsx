@@ -89,7 +89,7 @@ const HomeSearch: React.FC = () => {
               backgroundColor: searchBoxBg,
               borderColor: focusAnim.interpolate({
                 inputRange: [0, 1],
-                outputRange: [searchBoxBorder, colors.primary],
+                outputRange: [searchBoxBorder, colors.primary as string],
               }),
               shadowOpacity: focusAnim.interpolate({
                 inputRange: [0, 1],
