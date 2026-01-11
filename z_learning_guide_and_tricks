@@ -1,0 +1,15 @@
+Fixing the Keyboard View Problem:{
+1- install package: "npm i react-native-keyboard-aware-scroll-view"
+2- import KeyboardAwareScrollView
+3- wrap your content with
+<KeyboardAwareScrollView
+contentContainerStyle={{flexGrow: 1}}
+enableOnAndroid={true}
+enableAutomaticScroll={true}
+extraScrollHeight={e.g: 100} // the more height it auto scrolls
+
+> your content jsx
+> </KeyboardAwareScrollView>
+> }
+
+=============================================================================

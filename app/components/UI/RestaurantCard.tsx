@@ -19,7 +19,7 @@ type RestaurantCardProps = {
   tags: string[];
   onPress?: () => void;
 };
-
+// To Do: I need to make when long pressed it shows a modal that shows the Menu images (Idea: make the [id].tsx's modal reusable and include the order button inside it)
 const RestaurantCard: React.FC<RestaurantCardProps> = ({
   image,
   name,

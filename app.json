@@ -19,7 +19,8 @@
         "monochromeImage": "./assets/Logo.png"
       },
       "edgeToEdgeEnabled": true,
-      "predictiveBackGestureEnabled": false
+      "predictiveBackGestureEnabled": false,
+      "package": "com.abderrahim.yalla"
     },
     "web": {
       "output": "static",
@@ -43,6 +44,12 @@
     "experiments": {
       "typedRoutes": true,
       "reactCompiler": true
+    },
+    "extra": {
+      "router": {},
+      "eas": {
+        "projectId": "7795eab4-44f7-4c2e-a1ab-a183f4812001"
+      }
     }
   }
 }

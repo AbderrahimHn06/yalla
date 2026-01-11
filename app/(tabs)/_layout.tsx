@@ -135,6 +135,7 @@ const styles = StyleSheet.create({
     shadowOffset: { width: 0, height: 0 },
     shadowRadius: 10,
     elevation: 5,
+    direction: "ltr",
   },
   activeTabBackground: {
     position: "absolute",

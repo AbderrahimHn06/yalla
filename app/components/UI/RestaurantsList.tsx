@@ -81,6 +81,7 @@ const RestaurantList: React.FC<Props> = ({ restaurants }) => {
             tags={item.tags}
             onPress={() =>
               router.push({
+                // dispatch the restaurant data to the current restaurant data to be dynamically changed (fetching is on the list)
                 pathname: "/restaurants/[id]",
                 params: { id: item.id },
               })

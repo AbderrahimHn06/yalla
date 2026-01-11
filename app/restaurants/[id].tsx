@@ -13,10 +13,8 @@ import {
   Dimensions,
   Image,
   Modal,
-  PanResponder,
   Platform,
   Pressable,
-  SafeAreaView,
   ScrollView,
   StatusBar,
   StyleSheet,
@@ -65,7 +63,7 @@ export default function RestaurantScreen() {
       require("../../assets/menu1.jpg"),
       require("../../assets/menu2.jpg"),
     ],
-  }; // taking the restaurant from the fetching will handle every thing and stills the routing from the order button by id
+  }; // Here I should make it connected with a global state that dispatche-connected with the RestaurantsList onPressing a card.
   return (
     <ThemeProvider>
       <InnerRestaurant restaurant={restaurant} />
@@ -93,9 +91,6 @@ function InnerRestaurant({ restaurant }: { restaurant: Restaurant }) {
 
   const carouselRef = useRef<any>(null);
 
-  // Pan/drag for preview modal
-  const panY = useRef(new Animated.Value(0)).current;
-
   useEffect(() => {
     // Animate header into view on mount
     Animated.spring(headerTranslate, {
@@ -105,42 +100,6 @@ function InnerRestaurant({ restaurant }: { restaurant: Restaurant }) {
       bounciness: 8,
     }).start();
   }, [headerTranslate]);
-
-  // Reset panY only AFTER modal unmounts to prevent snap-back flash
-  useEffect(() => {
-    if (previewIndex === "hidden") {
-      panY.setValue(0);
-    }
-  }, [previewIndex, panY]);
-
-  // PanResponder for modal drag-to-close
-  const panResponder = useRef(
-    PanResponder.create({
-      onMoveShouldSetPanResponder: (_, g) => Math.abs(g.dy) > 6,
-      onPanResponderMove: Animated.event([null, { dy: panY }], {
-        useNativeDriver: false,
-      }),
-      onPanResponderRelease: (_, { dy, vy }) => {
-        // If dragged far enough or fast enough -> close
-        if (dy > 120 || vy > 1.1) {
-          Animated.timing(panY, {
-            toValue: 600,
-            duration: 180,
-            useNativeDriver: true,
-          }).start(() => {
-            // Do NOT reset panY here to avoid snap-back visual; let effect clear it.
-            setPreviewIndex("hidden");
-          });
-        } else {
-          // Otherwise snap back
-          Animated.spring(panY, {
-            toValue: 0,
-            useNativeDriver: true,
-          }).start();
-        }
-      },
-    })
-  ).current;
 
   // Carousel scroll handler
   const onScroll = Animated.event(
@@ -186,9 +145,19 @@ function InnerRestaurant({ restaurant }: { restaurant: Restaurant }) {
     Animated.spring(buttonScale, { toValue: 1, useNativeDriver: true }).start();
 
   return (
-    <SafeAreaView style={[styles.safe, { backgroundColor: colors.gray50 }]}>
+    // Ensure Android gets a top inset so status bar background is covered
+    <View
+      style={[
+        styles.safe,
+        {
+          backgroundColor: colors.gray50,
+          paddingTop: Platform.OS === "android" ? StatusBar.currentHeight : 0,
+        },
+      ]}
+    >
       <StatusBar
         barStyle={theme?.theme === "dark" ? "light-content" : "dark-content"}
+        translucent={false}
       />
 
       <ScrollView contentContainerStyle={{ paddingBottom: 180 }}>
@@ -271,10 +240,7 @@ function InnerRestaurant({ restaurant }: { restaurant: Restaurant }) {
                 >
                   <Image
                     source={img}
-                    style={{
-                      width: "100%",
-                      height: 600,
-                    }}
+                    style={{ width: "100%", height: 600 }}
                     resizeMode="cover"
                   />
                 </View>
@@ -312,20 +278,30 @@ function InnerRestaurant({ restaurant }: { restaurant: Restaurant }) {
         </View>
       </ScrollView>
 
-      {/* Preview Modal (kept logically identical to original) */}
+      {/* Preview Modal (simplified) */}
       <Modal
         visible={previewIndex !== "hidden"}
         transparent
         animationType="fade"
         onRequestClose={() => setPreviewIndex("hidden")}
+        statusBarTranslucent={true}
+        presentationStyle="overFullScreen"
       >
         <View style={{ flex: 1 }}>
+          {/* Full-screen blur behind content (covers status bar because of statusBarTranslucent) */}
           <BlurView
             intensity={90}
             tint="dark"
             style={StyleSheet.absoluteFill}
           />
 
+          {/* Pressing anywhere (outside or between images) closes the modal */}
+          <Pressable
+            style={StyleSheet.absoluteFill}
+            onPress={() => setPreviewIndex("hidden")}
+          />
+
+          {/* Horizontal images — tap image to close as well (wrap image in Pressable) */}
           <Animated.ScrollView
             horizontal
             pagingEnabled
@@ -339,11 +315,9 @@ function InnerRestaurant({ restaurant }: { restaurant: Restaurant }) {
               justifyContent: "center",
               flexGrow: 1,
             }}
-            {...panResponder.panHandlers}
-            style={{ zIndex: 100 }}
           >
             {restaurant.menuImages.map((img, i) => (
-              <Animated.View
+              <View
                 key={i}
                 style={{
                   width,
@@ -351,15 +325,10 @@ function InnerRestaurant({ restaurant }: { restaurant: Restaurant }) {
                   alignItems: "center",
                   justifyContent: "center",
                   paddingHorizontal: 12,
-                  transform: [{ translateY: panY }],
                 }}
               >
-                {/* Pressing the image closes the preview */}
                 <Pressable
-                  onPress={() => {
-                    panY.setValue(0);
-                    setPreviewIndex("hidden");
-                  }}
+                  onPress={() => setPreviewIndex("hidden")}
                   style={{ alignItems: "center", justifyContent: "center" }}
                 >
                   <Image
@@ -372,8 +341,8 @@ function InnerRestaurant({ restaurant }: { restaurant: Restaurant }) {
                     resizeMode="contain"
                   />
                 </Pressable>
-                <Text style={styles.swipeHint}>للإغلاق إسحب للأسفل</Text>
-              </Animated.View>
+                <Text style={styles.swipeHint}>للإغلاق اضغط في أي مكان</Text>
+              </View>
             ))}
           </Animated.ScrollView>
         </View>
@@ -387,13 +356,12 @@ function InnerRestaurant({ restaurant }: { restaurant: Restaurant }) {
             onPressIn={onOrderPressIn}
             onPressOut={onOrderPressOut}
             onPress={() => {
-              // TODO: wire to order flow / navigation
               console.log("Order button pressed");
             }}
           />
         </Animated.View>
       </View>
-    </SafeAreaView>
+    </View>
   );
 }
 
@@ -410,11 +378,6 @@ function OrderButton({
 }) {
   return (
     <View style={orderStyles.wrapper}>
-      {/* Blur behind the button so it stays readable over images.
-          Using a light intensity keeps it subtle and performant. */}
-      <View style={orderStyles.blurBackground} />
-
-      {/* Semi-opaque fill + border gives stronger contrast on Android (where blur may differ). */}
       <TouchableOpacity
         activeOpacity={0.9}
         onPressIn={onPressIn}
@@ -435,7 +398,6 @@ function OrderButton({
    Shadows / Utilities
    --------------------------- */
 function getShadow(colors: any) {
-  // Keep shadow subtle and friendly for sticky bottom — iOS shadow and Android elevation
   return Platform.select({
     ios: {
       shadowColor: "#000",
@@ -537,11 +499,12 @@ const styles = StyleSheet.create({
 
   footer: {
     position: "absolute",
-    bottom: 12,
+    bottom: Platform.OS === "android" ? 20 : 12,
     left: 12,
     right: 12,
     padding: 12,
     borderRadius: 16,
+    backgroundColor: "transparent",
   },
 });
 
@@ -550,19 +513,8 @@ const styles = StyleSheet.create({
    --------------------------- */
 const orderStyles = StyleSheet.create({
   wrapper: {
-    // Keeps the button centered and allows the blur behind to overflow nicely
     alignItems: "center",
     justifyContent: "center",
-  },
-  blurBackground: {
-    position: "absolute",
-    left: 0,
-    right: 0,
-    bottom: 0,
-    top: 0,
-    borderRadius: 20,
-    // ensure blur doesn't capture touches
-    pointerEvents: "none",
   },
   button: {
     flexDirection: "row",
@@ -571,7 +523,6 @@ const orderStyles = StyleSheet.create({
     paddingVertical: 14,
     paddingHorizontal: 20,
     borderRadius: 999,
-    // top-only shadow to make it pop against content behind it
     ...Platform.select({
       ios: {
         shadowColor: "#000",
@@ -583,7 +534,6 @@ const orderStyles = StyleSheet.create({
         elevation: 12,
       },
     }),
-    // slight border to increase contrast on busy backgrounds
     borderWidth: 1,
     borderColor: "rgba(255,255,255,0.08)",
   },

@@ -1,7 +1,6 @@
 import { useContext } from "react";
-import { Keyboard, TouchableWithoutFeedback } from "react-native";
-import { SafeAreaView } from "react-native-safe-area-context";
-import { ThemeContext, ThemeProvider } from "../lib/providers/ThemeProvider";
+import { Keyboard, TouchableWithoutFeedback, View } from "react-native";
+import { ThemeContext } from "../lib/providers/ThemeProvider";
 
 // Components
 
@@ -48,18 +47,19 @@ export default function Index() {
   ];
 
   return (
-    <ThemeProvider>
-      <TouchableWithoutFeedback onPress={Keyboard.dismiss} accessible={false}>
-        {/* ====== Header ====== */}
-        <SafeAreaView style={{ backgroundColor: colors.gray50, flex: 1 }}>
-          <HomeHeading />
-          <HomeSearch />
+    <TouchableWithoutFeedback onPress={Keyboard.dismiss} accessible={false}>
+      {/* ====== Header ====== */}
+      <View style={{ backgroundColor: colors.gray50, flex: 1 }}>
+        <HomeHeading />
+        <HomeSearch />
 
-          {/* ====== Restaurants List ===== */}
+        {/* ====== Restaurants List ===== */}
 
-          <RestaurantList restaurants={restaurants} />
-        </SafeAreaView>
-      </TouchableWithoutFeedback>
-    </ThemeProvider>
+        <RestaurantList restaurants={restaurants} />
+      </View>
+    </TouchableWithoutFeedback>
   );
 }
+
+// ToDos:
+// 1- in the RestaurantCard.tsx (provided todo comment in the povided file)
