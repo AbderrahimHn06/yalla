@@ -134,11 +134,12 @@ function InnerRestaurant({ restaurant }: { restaurant: Restaurant }) {
 
   // Button press handlers (animated scale)
   const onOrderPressIn = () => {
-    alert("Order from " + restaurant.id + "th restaurant");
     Animated.spring(buttonScale, {
       toValue: 0.96,
       useNativeDriver: true,
     }).start();
+
+    router.push(`/(orders)/create/${restaurant.id}`);
   };
 
   const onOrderPressOut = () =>

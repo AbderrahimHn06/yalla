@@ -1,4 +1,5 @@
 import { Stack } from "expo-router";
+import { StatusBar } from "expo-status-bar";
 import SafeScreen from "./components/SafeScreen";
 import { ThemeProvider } from "./lib/providers/ThemeProvider";
 
@@ -6,6 +7,7 @@ export default function RootLayout() {
   return (
     <SafeScreen>
       <ThemeProvider>
+        <StatusBar style="dark" />
         <Stack>
           <Stack.Screen
             name="(tabs)"

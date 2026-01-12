@@ -8,6 +8,7 @@ import {
   TouchableOpacity,
   View,
 } from "react-native";
+import { KeyboardAwareScrollView } from "react-native-keyboard-aware-scroll-view";
 import { ThemeContext } from "../lib/providers/ThemeProvider";
 
 const ChangePassword = () => {
@@ -23,15 +24,18 @@ const ChangePassword = () => {
   const [showConfirm, setShowConfirm] = useState(false);
 
   if (!themeCtx) return null;
+  const { colors } = themeCtx;
 
   const handleSubmit = () => {
     router.back();
   };
 
-  const { colors } = themeCtx;
-
   return (
-    <View style={[styles.container, { backgroundColor: colors.gray50 }]}>
+    <KeyboardAwareScrollView
+      enableOnAndroid
+      keyboardShouldPersistTaps="handled"
+      contentContainerStyle={[styles.container, { flexGrow: 1 }]}
+    >
       {/* Header */}
       <View style={styles.header}>
         <TouchableOpacity onPress={() => router.back()}>
@@ -131,15 +135,17 @@ const ChangePassword = () => {
       >
         <Text style={styles.buttonText}>Update Password</Text>
       </TouchableOpacity>
-    </View>
+    </KeyboardAwareScrollView>
   );
 };
 
 export default ChangePassword;
 
+/* ---------- Styles ---------- */
+
 const styles = StyleSheet.create({
   container: {
-    flex: 1,
+    flexGrow: 1,
     padding: 16,
   },
 

@@ -10,6 +10,12 @@ const _layout = () => {
           headerShown: false,
         }}
       />
+      <Stack.Screen
+        name="create"
+        options={{
+          headerShown: false,
+        }}
+      />
     </Stack>
   );
 };
