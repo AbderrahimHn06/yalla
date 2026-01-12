@@ -1,4 +1,4 @@
-import { Tabs, useRouter } from "expo-router";
+import { Tabs, useRouter, useSegments } from "expo-router";
 import { Home, ShoppingBag, User } from "lucide-react-native";
 import React, { useEffect, useRef, useState } from "react";
 import {
@@ -62,7 +62,6 @@ const FloatingTabBar = ({
 
   const handlePress = (index: number, name: TabName) => {
     setActiveIndex(index);
-
     if (name === "index") router.push("/");
     else router.push(`/${name}`);
   };
@@ -94,7 +93,36 @@ const FloatingTabBar = ({
 
 /* ---------------- Layout ---------------- */
 const Layout = () => {
+  // keep local activeIndex state for UI/animation
   const [activeIndex, setActiveIndex] = useState(0);
+
+  // listen to route segments from expo-router
+  const segments = useSegments();
+
+  // tab names in the same order as UI
+  const tabNames: TabName[] = ["index", "Orders", "Profile"];
+
+  // whenever the route changes update activeIndex so the UI follows navigation
+  useEffect(() => {
+    const getIndexFromSegments = (segmentsArr: string[] | undefined) => {
+      if (!segmentsArr || segmentsArr.length === 0) return 0;
+
+      for (let i = segmentsArr.length - 1; i >= 0; i--) {
+        const s = segmentsArr[i];
+        if (!s) continue;
+
+        const found = tabNames.findIndex(
+          (name) => s === name || s.startsWith(name) || s.includes(name)
+        );
+
+        if (found !== -1) return found;
+      }
+
+      return 0;
+    };
+
+    setActiveIndex(getIndexFromSegments(segments));
+  }, [segments]);
 
   return (
     <View style={{ flex: 1 }}>

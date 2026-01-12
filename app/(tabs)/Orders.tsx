@@ -25,14 +25,14 @@ const Orders = () => {
   const router = useRouter();
 
   const initialOrders: Order[] = [
-    {
-      id: "1",
-      restaurant: "Burger Palace",
-      itemsCount: 1,
-      total: "3600Da",
-      datetime: "Jan 11, 08:41 PM",
-      status: "Order Received",
-    },
+    // {
+    //   id: "1",
+    //   restaurant: "Burger Palace",
+    //   itemsCount: 1,
+    //   total: "3600Da",
+    //   datetime: "Jan 11, 08:41 PM",
+    //   status: "Order Received",
+    // },
   ];
 
   const [orders] = useState<Order[]>(initialOrders);
