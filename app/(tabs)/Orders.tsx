@@ -23,7 +23,7 @@ type Order = {
 
 const Orders = () => {
   const router = useRouter();
-  // If you want to see the empty screen, replace the array below with [].
+
   const initialOrders: Order[] = [
     {
       id: "1",

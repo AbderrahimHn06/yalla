@@ -13,6 +13,7 @@ type ThemeColors = {
   yallaCyan?: string;
   yallaMagenta?: string;
   yallaYellow?: string;
+  danger?: string;
 };
 
 // Context type
@@ -37,6 +38,7 @@ const lightColors: ThemeColors = {
   yallaCyan: "#00E5FF",
   yallaMagenta: "#D500F9",
   yallaYellow: "#FFEA00",
+  danger: "red",
 };
 
 const darkColors: ThemeColors = {

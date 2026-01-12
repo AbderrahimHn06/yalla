@@ -14,6 +14,12 @@ export default function RootLayout() {
             }}
           />
           <Stack.Screen
+            name="(orders)"
+            options={{
+              headerShown: false,
+            }}
+          />
+          <Stack.Screen
             name="restaurants/[id]"
             options={{
               headerShown: false,

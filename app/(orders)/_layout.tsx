@@ -1,11 +1,16 @@
+import { Stack } from "expo-router";
 import React from "react";
-import { Text, View } from "react-native";
 
 const _layout = () => {
   return (
-    <View>
-      <Text>_layout</Text>
-    </View>
+    <Stack>
+      <Stack.Screen
+        name="[id]"
+        options={{
+          headerShown: false,
+        }}
+      />
+    </Stack>
   );
 };
 

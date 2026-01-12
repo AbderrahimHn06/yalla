@@ -37,7 +37,7 @@ const OrderCard: React.FC<OrderCardProps> = ({ item }) => {
 
   const handleTrackPress = () => {
     router.push({
-      pathname: "/(orders)/order/[id]",
+      pathname: "/(orders)/[id]",
       params: { id: item.id },
     });
   };
