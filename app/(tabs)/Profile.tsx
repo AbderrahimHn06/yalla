@@ -1,26 +1,27 @@
 import { HelpCircle, LogOut, Shield, User } from "lucide-react-native";
-import React, { useContext } from "react";
-import {
-  SafeAreaView,
-  StyleSheet,
-  Text,
-  TouchableOpacity,
-  View,
-} from "react-native";
+import React, { useContext, useState } from "react";
+import { StyleSheet, Text, TouchableOpacity, View } from "react-native";
 import { ThemeContext } from "../lib/providers/ThemeProvider";
 
+import EditProfileModal from "../components/UI/EditProfileModal";
 import MenuItem from "../components/UI/MenuItem";
-
+console.log(EditProfileModal);
 const Profile = () => {
+  const userData = {
+    id: "4",
+    name: "Zakaria Kouadri",
+    email: "zakizakimadrizakizaki2007@gmail.com",
+    orders: 44,
+  };
+  const [editVisible, setEditVisible] = useState(false);
+
   const themeContext = useContext(ThemeContext);
   if (!themeContext) return null;
 
   const { colors } = themeContext;
 
   return (
-    <SafeAreaView
-      style={[styles.container, { backgroundColor: colors.gray50 }]}
-    >
+    <View style={[styles.container, { backgroundColor: colors.gray50 }]}>
       {/* Header */}
       <View style={[styles.header, { backgroundColor: colors.primary }]}>
         <Text style={styles.headerTitle}>Profile</Text>
@@ -31,11 +32,14 @@ const Profile = () => {
           </View>
 
           <View style={{ flex: 1 }}>
-            <Text style={styles.name}>John Doe</Text>
-            <Text style={styles.email}>djfkasdfj@jksajfl</Text>
+            <Text style={styles.name}>{userData.name}</Text>
+            <Text style={styles.email}>{userData.email}</Text>
           </View>
 
-          <TouchableOpacity style={styles.editButton}>
+          <TouchableOpacity
+            style={styles.editButton}
+            onPress={() => setEditVisible(true)}
+          >
             <Text style={{ color: colors.primary, fontWeight: "600" }}>
               Edit
             </Text>
@@ -45,7 +49,9 @@ const Profile = () => {
 
       {/* Orders Card */}
       <View style={[styles.card, styles.ordersCard]}>
-        <Text style={[styles.ordersNumber, { color: colors.primary }]}>1</Text>
+        <Text style={[styles.ordersNumber, { color: colors.primary }]}>
+          {userData.orders}
+        </Text>
         <Text style={{ color: colors.gray800 }}>Orders</Text>
       </View>
 
@@ -75,7 +81,13 @@ const Profile = () => {
       <Text style={[styles.version, { color: colors.gray800 }]}>
         Yalla v1.0.0
       </Text>
-    </SafeAreaView>
+      <EditProfileModal
+        visible={editVisible}
+        onClose={() => setEditVisible(false)}
+        colors={colors}
+        id={userData.id}
+      />
+    </View>
   );
 };
 
