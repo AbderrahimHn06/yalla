@@ -1,4 +1,4 @@
-import { Stack } from "expo-router";
+import { Redirect, Stack } from "expo-router";
 import { StatusBar } from "expo-status-bar";
 import SafeScreen from "./components/SafeScreen";
 import { ThemeProvider } from "./lib/providers/ThemeProvider";
@@ -9,6 +9,12 @@ export default function RootLayout() {
       <ThemeProvider>
         <StatusBar style="dark" />
         <Stack>
+          <Stack.Screen
+            name="(auth)"
+            options={{
+              headerShown: false,
+            }}
+          />
           <Stack.Screen
             name="(tabs)"
             options={{
@@ -34,6 +40,7 @@ export default function RootLayout() {
             }}
           />
         </Stack>
+        <Redirect href="/(auth)/screens/SignIn" />
       </ThemeProvider>
     </SafeScreen>
   );
