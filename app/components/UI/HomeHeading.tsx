@@ -1,5 +1,6 @@
 // HomeHeading.tsx
 import { ThemeContext } from "@/app/lib/providers/ThemeProvider";
+import { useRouter } from "expo-router";
 import { Bell, ChevronDown, MapPin } from "lucide-react-native";
 import React, { useContext } from "react";
 import {
@@ -18,6 +19,7 @@ const scale = (size: number) =>
   Math.round(PixelRatio.roundToNearestPixel((SCREEN_WIDTH / 375) * size));
 
 const HomeHeading: React.FC = () => {
+  const router = useRouter();
   const theme = useContext(ThemeContext);
   const colors = theme?.colors ?? {
     primary: "#001CE1",
@@ -29,6 +31,10 @@ const HomeHeading: React.FC = () => {
     gray900: "#111827",
   };
 
+  const handleSetLocationPress = () => {
+    router.push("/(other)/SetLocation");
+  };
+
   return (
     <View>
       <View style={[styles.container]}>
@@ -36,9 +42,7 @@ const HomeHeading: React.FC = () => {
         <TouchableOpacity
           activeOpacity={0.8}
           style={styles.leftRow}
-          onPress={() => {
-            /* navigate to location picker or open modal */
-          }}
+          onPress={handleSetLocationPress}
         >
           <View style={[styles.iconCircle, { borderColor: colors.gray200 }]}>
             <MapPin size={scale(18)} color={colors.primary} />
