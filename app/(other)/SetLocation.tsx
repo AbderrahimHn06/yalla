@@ -39,8 +39,8 @@ const SetLocation: React.FC = () => {
   const TOPBAR_HEIGHT = scale(56);
 
   const onConfirmLocation = useCallback(() => {
-    console.log("Confirm location:", selectedAddress ?? "No selection");
-  }, [selectedAddress]);
+    router.back();
+  }, [router]);
 
   const handleSelectAddress = useCallback(
     (id: string) => {
