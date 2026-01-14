@@ -3,6 +3,7 @@ import React, { useContext, useState } from "react";
 import { StyleSheet, Text, TouchableOpacity, View } from "react-native";
 import { ThemeContext } from "../lib/providers/ThemeProvider";
 
+import { Redirect } from "expo-router";
 import EditProfileModal from "../components/UI/EditProfileModal";
 import MenuItem from "../components/UI/MenuItem";
 console.log(EditProfileModal);
@@ -14,6 +15,8 @@ const Profile = () => {
     orders: 44,
   };
   const [editVisible, setEditVisible] = useState(false);
+
+  const [isLogout, setIsLogout] = useState(true);
 
   const themeContext = useContext(ThemeContext);
   if (!themeContext) return null;
@@ -72,7 +75,10 @@ const Profile = () => {
       </View>
 
       {/* Logout */}
-      <TouchableOpacity style={[styles.logout, { backgroundColor: "#FEECEC" }]}>
+      <TouchableOpacity
+        style={[styles.logout, { backgroundColor: "#FEECEC" }]}
+        onPress={() => setIsLogout(false)}
+      >
         <LogOut size={20} color="red" />
         <Text style={styles.logoutText}>Log Out</Text>
       </TouchableOpacity>
@@ -87,6 +93,7 @@ const Profile = () => {
         colors={colors}
         id={userData.id}
       />
+      {!isLogout && <Redirect href="/(auth)/screens/SignIn" />}
     </View>
   );
 };

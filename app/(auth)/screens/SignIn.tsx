@@ -22,22 +22,22 @@ const SignIn = () => {
   const useAuthHandlers = (isSignIn: boolean) => {
     const onGoogle = useCallback(() => {
       alert(`${isSignIn ? "Sign in" : "Sign up"} with Google pressed`);
-      router.navigate("/(tabs)/Orders");
+      router.navigate("/");
     }, [isSignIn]);
 
     const onApple = useCallback(() => {
       alert(`${isSignIn ? "Sign in" : "Sign up"} with Apple pressed`);
-      router.navigate("/(tabs)/Orders");
+      router.navigate("/");
     }, [isSignIn]);
 
     const onSMS = useCallback(() => {
       alert(`${isSignIn ? "Sign in" : "Sign up"} with SMS pressed`);
-      router.navigate("/(tabs)/Orders");
+      router.navigate("/");
     }, [isSignIn]);
 
     const onWhatsApp = useCallback(() => {
       alert(`${isSignIn ? "Sign in" : "Sign up"} with WhatsApp pressed`);
-      router.navigate("/(tabs)/Orders");
+      router.navigate("/");
     }, [isSignIn]);
 
     return { onGoogle, onApple, onSMS, onWhatsApp };

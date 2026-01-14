@@ -52,17 +52,14 @@ export default function RestaurantScreen() {
   const { id } = useLocalSearchParams();
   const restaurant: Restaurant = {
     id: id as string,
-    image: require("../../assets/burger1.jpg"),
+    image: require("../../assets/burger3.jpg"),
     name: "Burger Palace",
     rating: 4.8,
     reviews: 234,
     deliveryPrice: 240,
     eta: "20–30 min",
     tags: ["American", "Burgers", "Mexicane", "Tacos", "Fast Food"],
-    menuImages: [
-      require("../../assets/menu1.jpg"),
-      require("../../assets/menu2.jpg"),
-    ],
+    menuImages: [require("../../assets/menu1.jpg")],
   }; // Here I should make it connected with a global state that dispatche-connected with the RestaurantsList onPressing a card.
   return (
     <ThemeProvider>
