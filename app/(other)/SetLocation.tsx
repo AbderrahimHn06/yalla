@@ -111,9 +111,11 @@ const SetLocation: React.FC = () => {
           paddingBottom: CONFIRM_HEIGHT + scale(16),
         }}
       >
-        {!isSearchFocused && (
-          <MapPreview selectedAddress={selectedAddress} colors={colors} />
-        )}
+        <MapPreview
+          selectedAddress={selectedAddress}
+          colors={colors}
+          isMounted={!isSearchFocused}
+        />
 
         {!isSearchFocused && (
           <CurrentLocationButton

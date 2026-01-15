@@ -20,9 +20,15 @@ const MAP_HEIGHT = Math.round(Math.min(SCREEN_WIDTH * 0.65, 360));
 
 type Props = {
   colors: Colors;
+  selectedAddress?: string | null;
+  isMounted: boolean;
 };
 
-export const MapPreview: React.FC<Props> = ({ colors }) => {
+export const MapPreview: React.FC<Props> = ({
+  colors,
+  selectedAddress,
+  isMounted,
+}) => {
   const mapRef = useRef<MapView | null>(null);
   const router = useRouter();
 
@@ -31,12 +37,39 @@ export const MapPreview: React.FC<Props> = ({ colors }) => {
     latitude: 0,
     longitude: 0,
   });
-
   const [isLoading, setIsLoading] = useState(true);
   const [permissionDenied, setPermissionDenied] = useState(false);
   const [isPicking, setIsPicking] = useState(false);
 
-  // Request location & center map on user location
+  // Convert selectedAddress to coordinates
+  const geocodeAddress = async (address: string) => {
+    try {
+      const results = await Location.geocodeAsync(address);
+      if (results.length > 0) {
+        const { latitude, longitude } = results[0];
+        const newRegion: Region = {
+          latitude,
+          longitude,
+          latitudeDelta: 0.01,
+          longitudeDelta: 0.01,
+        };
+        setRegion(newRegion);
+        setCenterCoords({ latitude, longitude });
+        mapRef.current?.animateToRegion(newRegion, 500);
+      }
+    } catch (e) {
+      console.warn("Geocoding error:", e);
+    }
+  };
+
+  // Update region whenever selectedAddress changes
+  useEffect(() => {
+    if (selectedAddress) {
+      geocodeAddress(selectedAddress);
+    }
+  }, [selectedAddress]);
+
+  // Initial load: user location
   useEffect(() => {
     (async () => {
       try {
@@ -164,7 +197,13 @@ export const MapPreview: React.FC<Props> = ({ colors }) => {
   }
 
   return (
-    <View style={[styles.mapPreview, { backgroundColor: colors.gray100 }]}>
+    <View
+      style={[
+        styles.mapPreview,
+        { backgroundColor: colors.gray100 },
+        { display: isMounted ? "flex" : "none" },
+      ]}
+    >
       <MapView
         ref={(ref) => (mapRef.current = ref)}
         provider={PROVIDER_GOOGLE}
